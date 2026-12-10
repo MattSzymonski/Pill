@@ -753,6 +753,7 @@ impl Overlay {
             format: wgpu::TextureFormat::Rgba8UnormSrgb,
             usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         });
         queue.write_texture(
             wgpu::TexelCopyTextureInfo {
@@ -1131,6 +1132,7 @@ fn create_target_texture(
         format,
         usage,
         view_formats: &[],
+        texture_binding_view_dimension: None,
     })
 }
 
@@ -1828,6 +1830,7 @@ mod tests {
                 memory_hints: wgpu::MemoryHints::default(),
                 trace: wgpu::Trace::default(),
                 experimental_features: wgpu::ExperimentalFeatures::disabled(),
+                default_queue: wgpu::QueueDescriptor::default(),
             })
             .await
             .ok()
@@ -1855,6 +1858,7 @@ mod tests {
             format: wgpu::TextureFormat::Rgba8UnormSrgb,
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_SRC,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         });
         let view = target_texture.create_view(&wgpu::TextureViewDescriptor::default());
         // A texture-to-buffer copy pads every row to the copy alignment.

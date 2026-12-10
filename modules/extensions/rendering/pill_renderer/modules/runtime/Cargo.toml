@@ -24,9 +24,8 @@ thiserror = "2"
 miette = { version = "7", features = ["derive"] }
 glam = { version = "0.33", features = ["serde", "bytemuck"] }
 bytemuck = { version = "1.4", features = ["derive"] }
-wgpu = { version = "30.0.0", default-features = false, features = [
+wgpu = { version = "31", default-features = false, features = [
     "std",
-    "parking_lot",
     "dx12",
     "metal",
     "vulkan",
@@ -34,7 +33,7 @@ wgpu = { version = "30.0.0", default-features = false, features = [
     "webgpu",
 ] }
 # Raw Vulkan for the acceleration structures wgpu keeps private; same version
-# as wgpu-hal 30, so the `ash::Device` type matches.
+# as wgpu-hal 31, so the `ash::Device` type matches.
 ash = { version = "0.38", optional = true }
 # The GPU caches key their slot tables the way the shader assets do.
 indexmap = "2"
@@ -60,7 +59,15 @@ pill_assets = { path = "../../../../../assets/pill_assets" }
 [features]
 # Hardware ray tracing shadows, off by default. A project turns it on with
 # `modules.pill_renderer.build.ray_tracing: true`.
-ray_tracing = ["dep:ash"]
+#
+# `wgpu/spirv` comes with it: the proof test in `ray_tracing_tests.rs` hands
+# wgpu the cooked `.spv` stages through `PASSTHROUGH_SHADERS`, and wgpu parses
+# SPIR-V only when that feature is on. Nothing in the shipped path needs it.
+ray_tracing = ["dep:ash", "wgpu/spirv"]
+
+[dev-dependencies]
+# Runs the async device setup of the ray tracing proof to completion.
+pollster = "0.4"
 
 [package.metadata.pill]
 # Naming the data crate here, rather than deriving `<renderer>_data`, is what

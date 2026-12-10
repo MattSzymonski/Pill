@@ -176,7 +176,7 @@ impl Surface {
                 required_limits: wgpu::Limits::default().using_resolution(adapter.limits()),
                 memory_hints: wgpu::MemoryHints::default(),
                 trace: wgpu::Trace::default(),
-                // The ray tracing features are experimental in wgpu 30, so the
+                // The ray tracing features are experimental in wgpu 31, so the
                 // device cannot ask for them without the token that says the
                 // caller accepted an in-progress API. The path is opt-in and
                 // its own code is behind the `ray_tracing` feature, so the
@@ -189,6 +189,7 @@ impl Surface {
                 } else {
                     wgpu::ExperimentalFeatures::disabled()
                 },
+                default_queue: wgpu::QueueDescriptor::default(),
             })
             .await
             .map_err(|error| RendererError::Backend {

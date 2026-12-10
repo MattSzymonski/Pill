@@ -180,3 +180,8 @@ mod tests {
         assert!(!Decision::Off("not requested").is_on());
     }
 }
+
+/// The proof that wgpu 31's own ray tracing pipeline API runs the shadow
+/// pass's stages, kept out of every build but a test one.
+#[cfg(all(test, feature = "ray_tracing", not(target_arch = "wasm32")))]
+mod ray_tracing_tests;
